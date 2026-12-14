@@ -1,0 +1,23 @@
+# Render blueprint: the Qiskit + Aer backend with Gemini (primary) and Grok (backup) planners, free web service.
+# Keys are set in the Render dashboard (Environment), never in this file. With no keys it runs on deterministic rules.
+services:
+  - type: web
+    name: agentic-circuit-lab
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server.app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: XAI_API_KEY
+        sync: false
+      - key: XAI_MODEL
+        sync: false
+      - key: LLM_PRIMARY_PROVIDER
+        value: gemini
+      - key: LLM_FALLBACK_PROVIDER
+        value: grok

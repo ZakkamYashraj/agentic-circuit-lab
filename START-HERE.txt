@@ -1,0 +1,28 @@
+AGENTIC CIRCUIT LAB (v4) - QUICK START ON A NEW WINDOWS LAPTOP
+==============================================================
+
+1. Install Python 3.11 or newer
+   https://www.python.org/downloads/
+   On the FIRST screen of the installer, tick  "Add python.exe to PATH",  then Install Now.
+
+2. Unzip this folder anywhere (for example Desktop). Do not run it from inside the zip.
+
+3. Double-click  run_windows.bat
+   The first run creates a .venv folder and installs Qiskit, Qiskit Aer, FastAPI and the
+   Google Gen AI SDK (needs internet, takes a few minutes). Later runs start in seconds.
+   Your browser opens http://localhost:8000 by itself. Keep the black window open.
+
+4. (Optional) Let Gemini drive the agent
+   Open a Command Prompt in this folder and type:
+       set GEMINI_API_KEY=your-key-here
+       run_windows.bat
+   The key stays on that laptop's server; it is never put into the web page.
+   Without a key, everything still runs on real Qiskit + Aer, and prompts are read by rules.
+
+The badge above the agent console says LIVE when the server is connected.
+No server? Just double-click index.html: the site still works fully offline.
+
+Stop the server: press Ctrl+C in the black window, or close it.
+More details: README.md
+
+macOS / Linux:  ./run_mac_linux.sh   (same steps; use  export GEMINI_API_KEY=...)

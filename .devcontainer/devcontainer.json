@@ -1,0 +1,31 @@
+{
+  "name": "Agentic Circuit Lab",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "hostRequirements": { "cpus": 2, "memory": "4gb" },
+
+  // Installs Qiskit, Qiskit Aer, FastAPI, Uvicorn and the Google Gen AI SDK once, when the codespace is built.
+  "postCreateCommand": "bash start.sh --install-only",
+
+  // Starts the live server in the background every time the codespace starts
+  // (installs first if anything is missing). Log: /tmp/lab.log
+  "postStartCommand": "bash start.sh",
+
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "Agentic Circuit Lab", "onAutoForward": "openBrowser" }
+  },
+
+  // Optional: add this as a Codespaces secret to let Gemini drive the agent.
+  // It becomes an environment variable inside the codespace and is never stored in the repo.
+  "secrets": {
+    "GEMINI_API_KEY": {
+      "description": "Optional. Gemini API key (Google AI Studio) so Gemini drives the agent. Without it the lab still runs real Qiskit + Aer.",
+      "documentationUrl": "https://aistudio.google.com/apikey"
+    }
+  },
+
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] },
+    "vscode": { "extensions": ["ms-python.python"] }
+  }
+}

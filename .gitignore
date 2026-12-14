@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+node_modules
+.pytest_cache/
+lib.js
+t.html
+!.env.example
