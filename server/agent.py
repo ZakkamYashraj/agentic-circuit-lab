@@ -504,6 +504,9 @@ def solve(prompt: str, rules_spec: dict | None, noise: dict, shots: int, bug: li
                 log.info("provider=%s skipped (%s)", p, why_a)
                 continue
             deadline = t_llm + TOTAL_LLM
+            order = PV.order()
+            if p != order[-1]:  # keep about 30 s for the backup provider, so a slow primary can't use up the whole budget
+                deadline = min(deadline, time.time() + max(20.0, TOTAL_LLM - 30))
             if deadline - time.time() < 20:
                 attempts.append({"provider": p, "status": "skipped", "why": "not enough time left before the page's timeout"})
                 continue
