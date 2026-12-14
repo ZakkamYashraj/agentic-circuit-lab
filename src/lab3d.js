@@ -754,8 +754,8 @@ class Bars extends View {
         const m = new THREE.MeshPhysicalMaterial({ color: c.clone().multiplyScalar(.5), emissive: c.clone(), emissiveIntensity: .5, roughness: .12, metalness: .15, clearcoat: 1, clearcoatRoughness: .06, transparent: true, opacity: .92 });
         const box = new THREE.Mesh(G3('bar', () => new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0)), m); b.add(box);
         const cap = glow(c.getStyle(), 1, .7); b.add(cap);
-        const val = label(' ', { color: C.ink, h: .22, size: 34 }); b.add(val);
-        const nm = label(it.label, { color: C.mut, h: Math.min(.32, sp * .3), size: 40, weight: 600 }); nm.position.set(0, -.05, .9); nm.center.set(.5, 1); b.add(nm);
+        const val = label(' ', { color: C.ink, h: .22, size: 34, depthTest: false, order: 9 }); b.add(val);
+        const nm = label(it.label, { color: C.mut, h: Math.min(.32, sp * .3), size: 40, weight: 600, depthTest: false, order: 9 }); nm.position.set(0, -.16, 1.3); nm.center.set(.5, 1); b.add(nm);  // in front of the floor plate and drawn on top, so the basis label is never hidden
         b.userData = { box, cap, val, nm, h: 0, wh: 0, c: c.clone(), x: xs[i] };
         b.position.x = xs[i]; this.root.add(b); this.bars.set(k, b);
       }

@@ -10,8 +10,8 @@ Environment (all optional; with no keys the app runs on the deterministic rules)
   XAI_API_KEY           xAI key for Grok
   XAI_MODEL             Grok model id; empty or "auto" picks a fast chat model from GET /v1/models
   XAI_BASE_URL          default https://api.x.ai/v1
-  LLM_PRIMARY_PROVIDER  default "gemini"
-  LLM_FALLBACK_PROVIDER default "grok"   ("none" to disable)
+  LLM_PRIMARY_PROVIDER  default "grok"
+  LLM_FALLBACK_PROVIDER default "gemini"   ("none" to disable)
   AGENT_LLM=0           turn every model off (rules only)
 Keys are read from the environment only and are never logged or returned by the API.
 """
@@ -53,7 +53,7 @@ def order() -> list[str]:
     if os.environ.get("AGENT_LLM", "").strip() == "0":
         return []
     out = []
-    for k in ((os.environ.get("LLM_PRIMARY_PROVIDER") or "gemini"), (os.environ.get("LLM_FALLBACK_PROVIDER") or "grok")):
+    for k in ((os.environ.get("LLM_PRIMARY_PROVIDER") or "grok"), (os.environ.get("LLM_FALLBACK_PROVIDER") or "gemini")):
         k = k.strip().lower()
         if k in NAMES and k not in out:
             out.append(k)

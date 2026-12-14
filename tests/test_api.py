@@ -12,7 +12,7 @@ def test_health_no_secrets(monkeypatch):
     r = c.get("/api/health")
     assert r.status_code == 200
     j = r.json()
-    assert j["llm"]["enabled"] and j["llm"]["provider"] == "gemini" and "Grok" in j["llm"]["label"]
+    assert j["llm"]["enabled"] and j["llm"]["provider"] == "grok" and "Gemini" in j["llm"]["label"]   # shipped default: Grok first, Gemini backup
     assert "SECRET" not in r.text
 
 

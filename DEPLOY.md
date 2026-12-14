@@ -31,8 +31,8 @@ constant in `index.html`). No API key is ever in the page or the repo.
    | `GEMINI_API_KEY` | already there: leave it |
    | `XAI_API_KEY` | your Grok key from console.x.ai (add when you have it) |
    | `XAI_MODEL` | leave empty (auto-picks a fast model), or an exact id from console.x.ai |
-   | `LLM_PRIMARY_PROVIDER` | `gemini` |
-   | `LLM_FALLBACK_PROVIDER` | `grok` |
+   | `LLM_PRIMARY_PROVIDER` | `grok` |
+   | `LLM_FALLBACK_PROVIDER` | `gemini` |
    | `PYTHON_VERSION` | `3.12.8` (if not already set) |
    Save → **Manual Deploy → Deploy latest commit** if it doesn't redeploy on its own.
 6. Open `https://agentic-circuit-lab.onrender.com/api/health`. Expect `"ok": true` and `"label": "Gemini → Grok → rules"` (or `"Gemini → rules"` until the Grok key is added). Your keys never appear there.

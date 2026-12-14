@@ -33,6 +33,8 @@ def fresh(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "test-gemini-key")
     monkeypatch.setenv("XAI_API_KEY", "test-xai-key")
     monkeypatch.setenv("XAI_MODEL", "grok-test")
+    monkeypatch.setenv("LLM_PRIMARY_PROVIDER", "gemini")   # these tests exercise Gemini-first failover; the shipped default is Grok first
+    monkeypatch.setenv("LLM_FALLBACK_PROVIDER", "grok")
     monkeypatch.setattr(A.time, "sleep", lambda s: None)
     yield
 
