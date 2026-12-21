@@ -1,5 +1,8 @@
 # Agentic Circuit Lab (v5, 3D) · Track 08: Agentic AI in Quantum Computing
 
+> **Team project.** Built by our team at the **Quantum-Learn-A-Thon**, VIT Chennai (INTRINO × SCOPE × TRC), Track 08: Agentic AI in Quantum Computing (Round 1, 14 Dec 2026). This is my copy of our submission; the original repository is [rtsamthomas-ux/quantum_learn_a_thon](https://github.com/rtsamthomas-ux/quantum_learn_a_thon).
+> Team: Zakkam Yashraj ([@ZakkamYashraj](https://github.com/ZakkamYashraj)), [@rtsamthomas-ux](https://github.com/rtsamthomas-ux) and teammates.
+
 An interactive **3D** lab where an AI agent plans, generates, simulates, analyzes and refines quantum circuits: SWAP routing for a chip's coupling map, CNOT reduction, debugging, error mitigation, and a **real-life Industry 4.0 problem** (keeping a factory digital twin's wireless IoT gateways from interfering) solved with QAOA through the same agent loop.
 
 ![3D agent console: SWAP inserted on a 3D chip](screenshots/07-agent-swap-insertion.jpg)
